@@ -1,66 +1,59 @@
-// File: ../components/Detail/HeaderSection.tsx
-
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ImageBackground,
-  TouchableOpacity,
-} from 'react-native';
+import { ScrollView, StatusBar, View, StyleSheet } from 'react-native';
+import { useRoute, RouteProp } from '@react-navigation/native';
 import { Destination } from '../types/Destinasi';
-import { useNavigation } from '@react-navigation/native';
+import HeaderSection from '../components/Detail/HeaderSection';
+import Section from '../components/Detail/Section';
+import List from '../components/Detail/List';
+import RekomList from '../components/Detail/RekomList';
+import Bar from '../components/Detail/Bar';
 
-interface HeaderProps {
-  destination: Destination;
-}
+type DetailRouteParams = {
+  DetailDestination: {
+    destination: Destination;
+  };
+};
 
-const HeaderSection = ({ destination }: HeaderProps) => {
-  const navigation = useNavigation();
+const DetailDestinationScreen = () => {
+  const route = useRoute<RouteProp<DetailRouteParams, 'DetailDestination'>>();
+  const { destination } = route.params;
 
   return (
-    <ImageBackground
-      style={styles.imageHeader}
-      source={{ uri: destination.image }}
-    >
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
+    <View style={styles.container}>
+      <StatusBar translucent backgroundColor="transparent" />
+      <HeaderSection destination={destination} />
+      <ScrollView
+        style={styles.detailContent}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
       >
-        <Text style={styles.backButtonText}>←</Text>
-      </TouchableOpacity>
-      <Text style={styles.title}>{destination.name}</Text>
-    </ImageBackground>
+        <Section destination={destination} />
+        <List destination={destination} />
+        <RekomList destination={destination} />
+      </ScrollView>
+      <Bar destination={destination} />
+    </View>
   );
 };
 
-export default HeaderSection;
+export default DetailDestinationScreen;
 
 const styles = StyleSheet.create({
-  imageHeader: {
-    height: 300,
-    justifyContent: 'space-between',
-    padding: 20,
-    paddingTop: 50,
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F6EF',
   },
-  backButton: {
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
+  detailContent: {
+    flex: 1,
+    backgroundColor: '#F7F6EF',
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+    marginTop: -32,
+    paddingTop: 24,
+    paddingHorizontal: 20,
+    marginBottom: 110,
   },
-  backButtonText: {
-    color: 'white',
-    fontSize: 24,
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: 'white',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: -1, height: 1 },
-    textShadowRadius: 10,
+  scrollContent: {
+    paddingBottom: 120,
   },
 });
