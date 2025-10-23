@@ -3,10 +3,10 @@ import { ScrollView, StatusBar, View, StyleSheet } from 'react-native';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { Destination } from '../types/Destinasi';
 import HeaderSection from '../components/Detail/HeaderSection';
-import Section from '../components/Detail/Section';
-import List from '../components/Detail/List';
-import RekomList from '../components/Detail/RekomList';
-import Bar from '../components/Detail/Bar';
+import DetailInfoSection from '../components/Detail/Section';
+import CommentList from '../components/Detail/List';
+import RecommendationList from '../components/Detail/RekomList';
+import BottomBar from '../components/Detail/Bar';
 
 type DetailRouteParams = {
   DetailDestination: {
@@ -27,11 +27,13 @@ const DetailDestinationScreen = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        <Section destination={destination} />
-        <List destination={destination} />
-        <RekomList destination={destination} />
+        <DetailInfoSection destination={destination} />
+        <View style={styles.commentsSection}>
+          <CommentList destination={destination} />
+        </View>
+        <RecommendationList destination={destination} />
       </ScrollView>
-      <Bar destination={destination} />
+      <BottomBar destination={destination} />
     </View>
   );
 };
@@ -55,5 +57,8 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingBottom: 120,
+  },
+  commentsSection: {
+    marginBottom: 16,
   },
 });

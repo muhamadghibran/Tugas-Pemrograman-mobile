@@ -6,11 +6,7 @@ const RekomCard: React.FC<{ activity: Activity }> = ({ activity }) => {
   return (
     <TouchableOpacity style={styles.card}>
       <Image
-        source={
-          activity.image
-            ? { uri: activity.image }
-            : require('../../assets/bg-detail.png')
-        }
+        source={activity.image ? { uri: activity.image } : undefined}
         style={styles.image}
         resizeMode="cover"
       />

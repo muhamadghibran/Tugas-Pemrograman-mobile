@@ -10,11 +10,11 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Destination } from '../../types/Destinasi';
 import { useNavigation } from '@react-navigation/native';
 
-interface HeaderSection {
+interface Header {
   destination: Destination;
 }
 
-const Header: React.FC<HeaderSection> = ({ destination }) => {
+const Header: React.FC<Header> = ({ destination }) => {
   const navigation = useNavigation();
   return (
     <ImageBackground
@@ -138,4 +138,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default HeaderSection;
+export default Header;
